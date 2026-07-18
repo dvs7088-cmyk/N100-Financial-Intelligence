@@ -13,6 +13,9 @@ def calculate_cagr(start_value, end_value, years):
 
     if years <= 0:
         return None, "INVALID_YEARS"
+    
+    if years is None:
+        return None, "INSUFFICIENT"
 
     if start_value == 0:
         return None, "ZERO_BASE"
