@@ -130,3 +130,37 @@ def classify_capital_allocation(cfo, cfi, cff, cfo_pat_ratio=None):
         return "Mixed"
 
     return "Unknown"
+
+if __name__ == "__main__":
+
+    fcf = calculate_free_cash_flow(500, -200)
+
+    print("Free Cash Flow:", fcf)
+
+    print(
+        "CFO Quality:",
+        calculate_cfo_quality_score(
+            [600, 650, 700, 720, 750],
+            [500, 550, 600, 620, 650],
+        ),
+    )
+
+    print(
+        "CapEx Intensity:",
+        calculate_capex_intensity(-250, 5000),
+    )
+
+    print(
+        "FCF Conversion:",
+        calculate_fcf_conversion_rate(fcf, 800),
+    )
+
+    print(
+        "Capital Allocation:",
+        classify_capital_allocation(
+            500,
+            -200,
+            -100,
+            1.2,
+        ),
+    )
